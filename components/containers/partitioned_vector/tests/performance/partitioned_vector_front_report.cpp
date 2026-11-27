@@ -54,8 +54,6 @@ int hpx_main(hpx::program_options::variables_map& vm)
         return 1;
     }
 
-    // Accumulate returned values to make the work observable without putting
-    // volatile accesses, atomics, or output inside the measured loop.
     std::uint64_t checksum = 0;
     for (std::size_t i = 0; i < warmup_iterations; ++i)
     {
@@ -73,7 +71,6 @@ int hpx_main(hpx::program_options::variables_map& vm)
             checksum += sample_sum;
         });
 
-    // With --detailed_bench, stdout is reserved for performance JSON.
     hpx::util::perftests_print_times();
     std::cerr << "partition_size=" << partition_size
               << " iterations=" << iterations << " test_count=" << test_count
